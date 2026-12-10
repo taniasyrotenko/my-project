@@ -26,12 +26,19 @@ def prompt_task_number(
     show_tasks(tasks)
     raw_number = input(prompt_text).strip()
 
-    # Обробляємо некоректне введення, щоб програма не завершувалась з помилкою
+    # Обробляємо некоректне введення
     try:
-        return int(raw_number)
+        task_number = int(raw_number)
     except ValueError:
         print("Помилка: потрібно ввести ціле число.")
         return None
+
+    # Перевіряємо, чи існує завдання з таким номером
+    if task_number < 1 or task_number > len(tasks):
+        print(f"Помилка: введіть номер від 1 до {len(tasks)}.")
+        return None
+
+    return task_number
 
 
 def main() -> None:
