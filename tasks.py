@@ -43,3 +43,8 @@ def search_tasks(tasks: list[str], query: str) -> list[str]:
         task for task in tasks
         if cleaned_query in task.lower()
     ]
+
+
+def count_tasks(tasks: list[str]) -> int:
+    """Повертає кількість завдань у списку."""
+    return len(tasks)

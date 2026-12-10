@@ -1,7 +1,7 @@
 
 """Головний файл консольної програми Task Manager (менеджер завдань)."""
 
-from tasks import add_task, delete_task, show_tasks, search_tasks
+from tasks import add_task, delete_task, show_tasks, search_tasks, count_tasks
 
 
 def print_menu() -> None:
@@ -11,7 +11,8 @@ def print_menu() -> None:
     print("2. Переглянути список завдань")
     print("3. Видалити завдання")
     print("4. Знайти завдання")
-    print("5. Вийти")
+    print("5. Порахувати кількість завдань")
+    print("6. Вийти")
 
 
 def main() -> None:
@@ -20,7 +21,7 @@ def main() -> None:
 
     while True:
         print_menu()
-        choice = input("Оберіть дію (1-5): ").strip()
+        choice = input("Оберіть дію (1-6): ").strip()
 
         if choice == "1":
             title = input("Введіть текст завдання: ")
@@ -40,6 +41,7 @@ def main() -> None:
             show_tasks(tasks)
             raw_number = input("Введіть номер завдання для видалення: ").strip()
 
+            # Обробляємо некоректне введення
             try:
                 task_number = int(raw_number)
             except ValueError:
@@ -64,11 +66,15 @@ def main() -> None:
                 print("Завдань за таким запитом не знайдено.")
 
         elif choice == "5":
+            total = count_tasks(tasks)
+            print(f"Усього завдань: {total}")
+
+        elif choice == "6":
             print("До побачення!")
             break
 
         else:
-            print("Невідома команда. Будь ласка, оберіть пункт від 1 до 5.")
+            print("Невідома команда. Будь ласка, оберіть пункт від 1 до 6.")
 
 
 if __name__ == "__main__":
