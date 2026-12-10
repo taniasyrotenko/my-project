@@ -1,6 +1,7 @@
+
 """Головний файл консольної програми Task Manager (менеджер завдань)."""
 
-from tasks import add_task, delete_task, show_tasks
+from tasks import add_task, delete_task, show_tasks, search_tasks
 
 
 def print_menu() -> None:
@@ -9,7 +10,8 @@ def print_menu() -> None:
     print("1. Додати завдання")
     print("2. Переглянути список завдань")
     print("3. Видалити завдання")
-    print("4. Вийти")
+    print("4. Знайти завдання")
+    print("5. Вийти")
 
 
 def main() -> None:
@@ -18,7 +20,7 @@ def main() -> None:
 
     while True:
         print_menu()
-        choice = input("Оберіть дію (1-4): ").strip()
+        choice = input("Оберіть дію (1-5): ").strip()
 
         if choice == "1":
             title = input("Введіть текст завдання: ")
@@ -38,7 +40,6 @@ def main() -> None:
             show_tasks(tasks)
             raw_number = input("Введіть номер завдання для видалення: ").strip()
 
-            # Обробляємо некоректне введення, щоб програма не завершувалась з помилкою
             try:
                 task_number = int(raw_number)
             except ValueError:
@@ -52,11 +53,22 @@ def main() -> None:
                 print("Помилка: завдання з таким номером не існує.")
 
         elif choice == "4":
+            query = input("Введіть слово або частину назви для пошуку: ")
+            results = search_tasks(tasks, query)
+
+            if results:
+                print("\nЗнайдені завдання:")
+                for index, task in enumerate(results, start=1):
+                    print(f"{index}. {task}")
+            else:
+                print("Завдань за таким запитом не знайдено.")
+
+        elif choice == "5":
             print("До побачення!")
             break
 
         else:
-            print("Невідома команда. Будь ласка, оберіть пункт від 1 до 4.")
+            print("Невідома команда. Будь ласка, оберіть пункт від 1 до 5.")
 
 
 if __name__ == "__main__":

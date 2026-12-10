@@ -1,3 +1,4 @@
+
 """Модуль із функціями для роботи зі списком завдань."""
 
 
@@ -29,3 +30,16 @@ def delete_task(tasks: list[str], task_number: int) -> str | None:
         return None
 
     return tasks.pop(task_number - 1)
+
+
+def search_tasks(tasks: list[str], query: str) -> list[str]:
+    """Шукає завдання за текстом і повертає список збігів."""
+    cleaned_query = query.strip().lower()
+
+    if not cleaned_query:
+        return []
+
+    return [
+        task for task in tasks
+        if cleaned_query in task.lower()
+    ]
