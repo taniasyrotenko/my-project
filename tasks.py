@@ -29,3 +29,8 @@ def delete_task(tasks: list[str], task_number: int) -> str | None:
         return None
 
     return tasks.pop(task_number - 1)
+
+
+def count_tasks(tasks: list[str]) -> int:
+    """Повертає кількість завдань у списку."""
+    return len(tasks)
